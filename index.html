@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#20549b">
+  <title>FBC Loans | Loan application</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="app">
+    <header class="brand"><div class="logo" aria-hidden="true">◉</div><span>FBC</span></header>
+
+    <section id="calculator" class="screen active">
+      <h1>Loan Calculator</h1><p class="muted">Estimate your monthly payments</p>
+      <div class="panel">
+        <label class="range-label"><span>Loan Amount</span><strong id="amountText">$5,100</strong></label>
+        <input id="amount" type="range" min="500" max="10000" step="100" value="5100">
+        <label class="range-label"><span>Term (Months)</span><strong id="termText">12</strong></label>
+        <input id="term" type="range" min="3" max="36" step="1" value="12">
+        <div class="payment"><span>Estimated Monthly Payment</span><strong id="paymentText">$435.43</strong></div>
+        <p class="fine">Illustrative estimate only. The actual rate, fees, eligibility and repayment schedule must be disclosed in your loan offer before acceptance.</p>
+      </div>
+      <button class="primary" id="start">Apply Now</button>
+    </section>
+
+    <section id="application" class="screen">
+      <h1>Application Form</h1><p class="muted">Tell us a little about your request</p>
+      <form id="applicationForm" class="panel">
+        <label>First Name<input name="firstName" autocomplete="given-name" required maxlength="60" placeholder="First name"></label>
+        <label>Last Name<input name="lastName" autocomplete="family-name" required maxlength="60" placeholder="Last name"></label>
+        <label>Loan Purpose<input name="purpose" required maxlength="120" placeholder="e.g. Home renovation"></label>
+        <label>Annual Income (USD)<input name="income" type="number" min="0" max="100000000" required placeholder="e.g. 50000"></label>
+        <label>Employment Status<select name="employment" required><option value="">Select status</option><option>Employed</option><option>Self-employed</option><option>Unemployed</option><option>Retired</option></select></label>
+        <div class="actions"><button type="button" class="secondary" data-back="calculator">Back</button><button class="primary" type="submit">Continue</button></div>
+      </form>
+    </section>
+
+    <section id="phone" class="screen">
+      <h1>Contact Number</h1><p class="muted">Enter a number where our team can contact you about this application.</p>
+      <form id="phoneForm" class="panel narrow">
+        <label>Mobile Number<input name="phone" type="tel" autocomplete="tel" required maxlength="25" placeholder="+254 7XX XXX XXX"></label>
+        <p class="fine">Your number should be used only for application-related contact and handled under the lender's privacy policy.</p>
+        <div class="actions"><button type="button" class="secondary" data-back="application">Back</button><button class="primary" type="submit">Continue</button></div>
+      </form>
+    </section>
+
+    <section id="review" class="screen">
+      <h1>Review & Consent</h1><p class="muted">Check your details before submitting</p>
+      <div class="panel">
+        <div id="summary" class="summary"></div>
+        <label class="consent"><input id="consent" type="checkbox"> I confirm that the information I provided is accurate and consent to its use to assess and respond to my loan enquiry under the lender's privacy notice.</label>
+        <p class="notice"><strong>Security notice:</strong> FBC will never ask you to enter or send your bank PIN, card PIN, password or one-time verification code on this form or through Telegram. Any identity check must use a clearly identified, secure verification provider.</p>
+        <div class="actions"><button type="button" class="secondary" data-back="phone">Back</button><button id="submit" class="primary">Submit enquiry</button></div>
+        <p id="status" class="status" role="status"></p>
+      </div>
+    </section>
+
+    <footer><span>FBC</span><span>Questions? Contact the lender using its independently verified official contact details.</span></footer>
+  </main>
+  <script src="/app.js"></script>
+</body></html>
