@@ -4,7 +4,8 @@ This is a responsive front-end prototype based on the four supplied screens:
 1. Loan calculator
 2. Applicant details
 3. Mobile contact number
-4. Review and consent
+4. Four-digit application PIN entry (not a bank PIN or identity verification)
+5. Review and consent
 
 ## Important before going live
 - This prototype does **not** save applications. The API route sends only a reference number and timestamp to Telegram.
@@ -22,3 +23,7 @@ This is a responsive front-end prototype based on the four supplied screens:
 4. Test with dummy information only.
 
 Keep the bot token private. Do not put it in `index.html`, `app.js`, screenshots, or a public repository.
+
+
+## Four-digit PIN screen
+The PIN screen in this prototype is an application-only entry step. It does not authenticate identity, does not verify ownership of a phone number, and does not store or transmit the entered digits. For real identity or phone verification, integrate a reputable verification provider; never collect bank/mobile-money PINs or passwords.
